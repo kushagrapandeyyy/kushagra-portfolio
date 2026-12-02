@@ -9,7 +9,16 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Run `npm run build` to verify the production build.
+Open http://localhost:3000.
+
+To serve a production build locally:
+
+```bash
+npm run build
+npm run start
+```
+
+Development output lives in `.next-dev` and production output lives in `.next`.
 
 The canonical URL, social metadata, structured data, and sitemap use `https://kushagrapandey.in` by default. Set `PORTFOLIO_URL` at build time if the primary public origin changes.
 
