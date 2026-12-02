@@ -4,6 +4,7 @@ import { Fragment } from "react";
 import type { ReactNode } from "react";
 import EngineeringVisuals from "@/components/engineering-visuals";
 import Hero from "@/components/hero";
+import HeroWavesIntro from "@/components/hero-waves-intro";
 import { Navigation } from "@/components/navigation";
 import { Reveal } from "@/components/reveal";
 import { approach, arsenal, domains, engineeringTenure, experience, metrics, relatedExperience } from "@/lib/data";
@@ -57,6 +58,8 @@ function SectionHeading({ id, title, children }: { id: string; title: string; ch
 export default function Home() {
   return (
     <>
+      <noscript><style>{".hero-waves-intro { display: none }"}</style></noscript>
+      <HeroWavesIntro />
       <link rel="canonical" href={portfolioUrl.href} />
       <meta property="og:url" content={portfolioUrl.href} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
