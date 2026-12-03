@@ -11,14 +11,18 @@ const links = [
   { label: "Showcase", href: "#showcase" },
   { label: "Experience", href: "#experience" },
   { label: "Approach", href: "#approach" },
+  { label: "My Works", href: "/works" },
 ];
 
-export function Navigation() {
+export function Navigation({ worksPage = false }: { worksPage?: boolean }) {
   const [activeSection, setActiveSection] = useState("top");
   const [open, setOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
-  const current = (href: string) => href === "#" + activeSection ? "location" : undefined;
+  const current = (href: string) => worksPage
+    ? (href === "/works" ? "page" : undefined)
+    : (href === "#" + activeSection ? "location" : undefined);
+  const destination = (href: string) => worksPage && href.startsWith("#") ? "/" + href : href;
 
   useEffect(() => {
     if (!open) return;
@@ -43,7 +47,7 @@ export function Navigation() {
 
   return (
     <>
-      <ScrollEffects onSectionChange={setActiveSection} />
+      {!worksPage && <ScrollEffects onSectionChange={setActiveSection} />}
       <header className="site-header" ref={header} onKeyDown={event => {
         if (event.key === "Escape" && open) {
           setOpen(false);
@@ -51,14 +55,14 @@ export function Navigation() {
         }
       }}>
         <div className="header-inner section-shell">
-          <a className="brand" href="#top" aria-current={current("#top")} aria-label="Kushagra Pandey home" onClick={() => setOpen(false)}>
+          <a className="brand" href={destination("#top")} aria-current={current("#top")} aria-label="Kushagra Pandey home" onClick={() => setOpen(false)}>
             <span className="brand-mark" aria-hidden="true">KP</span>
             <span>Kushagra Pandey</span>
           </a>
           <nav className="desktop-nav" aria-label="Main navigation">
-            {links.map(link => <a key={link.href} href={link.href} aria-current={current(link.href)}>{link.label}</a>)}
+            {links.map(link => <a key={link.href} href={destination(link.href)} aria-current={current(link.href)}>{link.label}</a>)}
           </nav>
-          <a className="nav-contact button button-quiet" href="#contact" aria-current={current("#contact")}>Let’s talk</a>
+          <a className="nav-contact button button-quiet" href={destination("#contact")} aria-current={current("#contact")}>Let’s talk</a>
           <button
             ref={toggle}
             className="menu-toggle"
@@ -71,8 +75,8 @@ export function Navigation() {
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
           <nav className="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden={!open}>
-            {links.map(link => <a key={link.href} href={link.href} aria-current={current(link.href)} onClick={() => setOpen(false)}>{link.label}</a>)}
-            <a href="#contact" aria-current={current("#contact")} onClick={() => setOpen(false)}>Contact</a>
+            {links.map(link => <a key={link.href} href={destination(link.href)} aria-current={current(link.href)} onClick={() => setOpen(false)}>{link.label}</a>)}
+            <a href={destination("#contact")} aria-current={current("#contact")} onClick={() => setOpen(false)}>Contact</a>
           </nav>
         </div>
       </header>
