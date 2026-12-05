@@ -1,0 +1,129 @@
+﻿.aquarium-error {
+  isolation: isolate;
+  position: relative;
+  min-height: max(540px, 100svh);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 40%, #142124 0%, #0d1518 49%, #090e11 88%);
+  color: #edf5f4;
+  font-family: Arial, "Helvetica Neue", sans-serif;
+}
+.aquarium-header {
+  position: relative;
+  z-index: 2;
+  min-height: 73px;
+  padding: 0 clamp(20px, 4vw, 66px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+.aquarium-brand, .aquarium-header-state, .aquarium-hint, .aquarium-action, .aquarium-controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.aquarium-brand { color: #ecf5f3; text-decoration: none; font-size: 14px; font-weight: 600; pointer-events: auto; }
+.aquarium-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border: 1px solid #77cfc779;
+  border-radius: 8px;
+  color: #9ce4d9;
+  font: 600 12px/1 ui-monospace, monospace;
+}
+.aquarium-header-state, .aquarium-controls {
+  color: #b6cdcc;
+  font: 500 11px/1.5 ui-monospace, monospace;
+  letter-spacing: .03em;
+}
+.aquarium-header-state i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8cdbce;
+  box-shadow: 0 0 12px #8cdbce88;
+}
+.aquarium-stage, .aquarium-canvas, .aquarium-canvas canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.aquarium-canvas canvas { display: block; opacity: 0; touch-action: pan-y; }
+.aquarium-stage[data-ready="true"] canvas { opacity: 1; }
+.aquarium-fallback {
+  position: absolute;
+  inset: 48% 0 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 3%, #225856, #102b2d 52%, #09181c 90%);
+  border-top: 1px solid #81d0ca80;
+  box-shadow: inset 0 2px 0 #b2f7ed30, inset 0 -8px 28px #001315;
+  color: #c2efea;
+  font-size: clamp(42px, 12vw, 158px);
+  font-weight: 800;
+  letter-spacing: -.07em;
+  line-height: 1;
+}
+.aquarium-message {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 36px, 630px);
+  margin: clamp(27px, 8vh, 98px) auto 0;
+  text-align: center;
+  pointer-events: none;
+}
+.aquarium-message h1 { margin: 0; color: #f0f6f4; font-size: clamp(41px, 5.1vw, 76px); line-height: 1.02; letter-spacing: -.071em; }
+.aquarium-message p { margin: 13px 0 0; color: #a9bfc0; font-size: clamp(14px, 1.5vw, 16px); }
+.aquarium-action {
+  pointer-events: auto;
+  margin-top: 20px;
+  padding: 9px 14px;
+  background: #122027;
+  border: 1px solid #42716d;
+  border-radius: 30px;
+  color: #d3f4ec;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.aquarium-action:hover { background: #23413f; border-color: #8bd7ca; }
+.aquarium-action:focus-visible, .aquarium-brand:focus-visible, .aquarium-controls button:focus-visible { outline: 2px solid #c8fff2; outline-offset: 5px; }
+.aquarium-action:disabled { cursor: wait; opacity: .75; }
+.aquarium-message .aquarium-status { margin: 8px 0 0; font-size: 13px; }
+.aquarium-status:empty { display: none; }
+.aquarium-controls {
+  position: absolute;
+  inset: auto clamp(14px, 2.5vw, 36px) max(16px, env(safe-area-inset-bottom)) auto;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 7px;
+  pointer-events: none;
+}
+.aquarium-controls svg { color: #94e4d7; flex: none; }
+.aquarium-controls button, .aquarium-hint, .aquarium-motion-hint {
+  padding: 7px 11px;
+  border: 1px solid #a7f7e54d;
+  border-radius: 30px;
+  color: #d1e9e4;
+  background: #09181be8;
+}
+.aquarium-controls button { cursor: pointer; pointer-events: auto; }
+.aquarium-touch, .aquarium-motion-hint { display: none; }
+@media (pointer: coarse) {
+  .aquarium-touch, .aquarium-motion-hint { display: inline; }
+  .aquarium-mouse { display: none; }
+  .aquarium-canvas canvas { touch-action: none; }
+}
+@media (max-width: 650px) {
+  .aquarium-header { min-height: 63px; }
+  .aquarium-message { margin-top: clamp(31px, 9vh, 84px); }
+  .aquarium-controls { font-size: 10px; }
+}
+@media (max-height: 680px) and (min-width: 651px) {
+  .aquarium-header { min-height: 58px; }
+  .aquarium-message { margin-top: 18px; }
+  .aquarium-message h1 { font-size: clamp(39px, 5vw, 62px); }
+}

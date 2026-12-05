@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { portfolioUrl } from "@/lib/site";
 import "./globals.css";
@@ -16,6 +17,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         {children}
         <Analytics />
+        {process.env.NODE_ENV === "production" && (
+          <Script src="/aquarium-register.js" strategy="afterInteractive" />
+        )}
       </body>
     </html>
   );
