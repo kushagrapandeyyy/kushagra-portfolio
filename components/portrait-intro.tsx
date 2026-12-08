@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { renderPortraitVideo } from "./portrait-intro-video";
 import "./portrait-intro.css";
 
 const TITLE = "</kushagra pandey>";
@@ -16,14 +17,16 @@ const FADE_TIME = 550;
 export default function PortraitIntro() {
   const overlayRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const titleRef = useRef<HTMLSpanElement>(null);
   const [done, setDone] = useState(false);
 
   useEffect(() => {
     const overlay = overlayRef.current;
     const video = videoRef.current;
+    const canvas = canvasRef.current;
     const title = titleRef.current;
-    if (done || !overlay || !video || !title) return;
+    if (done || !overlay || !video || !canvas || !title) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
@@ -42,6 +45,7 @@ export default function PortraitIntro() {
     let letters = 0;
     let playbackStarted = false;
     let leaving = false;
+    let stopRendering: (() => void) | undefined;
 
     const finish = () => setDone(true);
 
@@ -59,6 +63,10 @@ export default function PortraitIntro() {
       window.clearTimeout(stallTimer);
       if (leaving || playbackStarted) return;
       playbackStarted = true;
+      stopRendering = renderPortraitVideo(canvas, video, () => {
+        delete overlay.dataset.videoComposited;
+      });
+      if (stopRendering) overlay.dataset.videoComposited = "";
       overlay.dataset.videoPlaying = "";
       window.clearTimeout(playbackTimer);
       playbackTimer = window.setTimeout(handoff, VIDEO_PLAY_LIMIT);
@@ -110,6 +118,7 @@ export default function PortraitIntro() {
 
     return () => {
       leaving = true;
+      stopRendering?.();
       window.clearTimeout(sequenceTimer);
       window.clearTimeout(playbackTimer);
       window.clearTimeout(stallTimer);
@@ -134,6 +143,7 @@ export default function PortraitIntro() {
       <div className="portrait-intro__matrix" />
       <div className="portrait-intro__stage">
         <video ref={videoRef} className="portrait-intro__video" preload="auto" muted playsInline />
+        <canvas ref={canvasRef} className="portrait-intro__composite" />
       </div>
       <div className="portrait-intro__title">
         <span ref={titleRef} />
