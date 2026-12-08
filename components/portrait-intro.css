@@ -6,21 +6,15 @@
   overflow: hidden;
   background: #000;
   touch-action: none;
-  --intro-bloom: 0;
   --intro-title-bottom: max(clamp(24px, 6vh, 64px), env(safe-area-inset-bottom));
   --intro-title-font: clamp(1rem, 4.2vw, 2.125rem);
   --intro-title-space: calc(var(--intro-title-bottom) + var(--intro-title-font) * 1.2 + 10px);
+  transition: opacity var(--intro-fade, 550ms) ease;
 }
 
-.portrait-intro::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(ellipse at 24% 66%, #203ba875, transparent 56%),
-    radial-gradient(ellipse at 82% 43%, #a6314e78, transparent 58%);
-  opacity: var(--intro-bloom);
+.portrait-intro[data-phase="handoff"] {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .portrait-intro:not([data-running]) {
@@ -57,33 +51,37 @@
   place-items: center;
 }
 
-.portrait-intro__canvas {
+.portrait-intro__video {
   display: block;
   width: min(96vw, 76vh, 740px);
   width: min(96vw, 76dvh, 740px, max(0px, calc(100dvh - 2 * var(--intro-title-space))));
-  height: auto;
-  image-rendering: pixelated;
+  aspect-ratio: 1;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+
+.portrait-intro[data-video-playing] .portrait-intro__video {
+  opacity: 1;
 }
 
 .portrait-intro__title {
   position: absolute;
   inset-inline: 0;
-  top: 50%;
+  bottom: var(--intro-title-bottom);
   width: 18ch;
   margin-inline: auto;
   color: #f6f6f6;
   font: 500 var(--intro-title-font)/1.2 var(--mono);
   text-align: center;
   white-space: pre;
-  transform: translateY(-50%);
-  transition:
-    top var(--intro-title-slide) cubic-bezier(.45, 0, .2, 1),
-    transform var(--intro-title-slide) cubic-bezier(.45, 0, .2, 1);
+  transform: translateY(calc(-50vh + var(--intro-title-bottom) + 50%));
+  transform: translateY(calc(-50dvh + var(--intro-title-bottom) + 50%));
+  transition: transform var(--intro-title-slide, 680ms) cubic-bezier(.45, 0, .2, 1);
 }
 
 .portrait-intro[data-settled] .portrait-intro__title {
-  top: calc(100% - var(--intro-title-bottom));
-  transform: translateY(-100%);
+  transform: translateY(0);
 }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
